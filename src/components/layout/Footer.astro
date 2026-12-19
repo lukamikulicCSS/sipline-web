@@ -1,0 +1,79 @@
+---
+import Logo from '../ui/Logo.astro';
+import Wave from '../ui/Wave.astro';
+import { brands } from '../../data/brands';
+import { path, type Lang } from '../../i18n/routes';
+import { t, COMPANY } from '../../i18n/strings';
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+const s = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="ftr on-dark" data-header="dark">
+  <div class="container">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a href={path('home', lang)} class="ftr__logo" aria-label="Sipline"><Logo /></a>
+        <p class="ftr__claim">{lang === 'hr' ? 'Uvoznik i distributer premium brendova pića za trgovine i HoReCa objekte u Bosni i Hercegovini.' : 'Importer and distributor of premium beverage brands for retail and HoReCa in Bosnia and Herzegovina.'}</p>
+      </div>
+      <div class="ftr__cols">
+        <div>
+          <p class="label ftr__h">{s.nav.brands}</p>
+          <ul>{brands.map((b) => <li><a href={path('brand', lang, b.slug)}>{b.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="label ftr__h">Sipline</p>
+          <ul>
+            <li><a href={path('about', lang)}>{s.nav.about}</a></li>
+            <li><a href={path('forBrands', lang)}>{s.nav.forBrands}</a></li>
+            <li><a href={path('partner', lang)}>{s.nav.partner}</a></li>
+            <li><a href={path('contact', lang)}>{s.nav.contact}</a></li>
+            <li><a href={COMPANY.catalog} download>{s.common.catalog}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label ftr__h">{s.nav.contact}</p>
+          <address>
+            {COMPANY.street}<br />{COMPANY.city}<br />{COMPANY.country[lang]}
+          </address>
+          <ul class="ftr__contact">
+            <li><a href={`tel:${COMPANY.tel}`}>{COMPANY.phone}</a></li>
+            <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+            <li><a href={COMPANY.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <Wave class="ftr__wave" color="#A9844F" stroke={1.5} />
+    <div class="ftr__bottom">
+      <p>{s.common.responsible}</p>
+      <div class="ftr__meta">
+        <span>© {year} {COMPANY.name} · {s.common.importer.split(':')[0]}</span>
+        <a href={path('privacy', lang)}>{s.common.privacy}</a>
+        <a href={alt}>{lang === 'hr' ? 'English' : 'Hrvatski'}</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { position: relative; overflow: hidden; padding-top: clamp(64px, 8vw, 110px); }
+  .ftr__top { display: grid; grid-template-columns: 1.1fr 2fr; gap: 3rem; }
+  .ftr__logo { display: inline-flex; font-size: 2.1rem; color: var(--pergament); }
+  .ftr__claim { font-size: .95rem; line-height: 1.6; max-width: 30ch; margin-top: 1.2rem; color: #B9AC9C; }
+  .ftr__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .ftr__h { color: var(--mesing); margin-bottom: 1.1rem; }
+  .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+  .ftr a { color: #E7DCCD; transition: color .3s; }
+  .ftr a:hover { color: #fff; }
+  .ftr address { font-style: normal; color: #CDBFAE; margin-bottom: 1rem; line-height: 1.7; }
+  .ftr__wave { margin: clamp(60px, 7vw, 100px) 0 1.75rem; }
+  .ftr__bottom { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; font-size: .8125rem; color: #A99C8E; padding-bottom: 2rem; }
+  .ftr__bottom p { max-width: 60ch; }
+  .ftr__meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .ftr__top { grid-template-columns: 1fr; }
+    .ftr__cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) { .ftr__cols { grid-template-columns: 1fr; } }
+</style>

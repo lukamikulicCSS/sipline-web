@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { path, other, type Lang } from '../i18n/routes';
+import { t } from '../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<BaseLayout lang={lang} alt={path('privacy', other(lang))} title={s.privacy.title}>
+  <PageHero label="Sipline" title={s.privacy.title} />
+  <section class="container" style="padding-bottom: var(--section)">
+    <div class="measure" style="display:grid;gap:1.2rem">
+      {s.privacy.body.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+</BaseLayout>

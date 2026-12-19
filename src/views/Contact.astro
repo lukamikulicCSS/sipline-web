@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import { path, other, type Lang } from '../i18n/routes';
+import { t, COMPANY } from '../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const mapSrc = 'https://www.google.com/maps?q=Trnopoljska+8,+88220+%C5%A0iroki+Brijeg&output=embed';
+---
+<BaseLayout lang={lang} alt={path('contact', other(lang))} title={s.nav.contact}>
+  <PageHero label={s.contact.label} title={s.contact.title} />
+  <section class="ct">
+    <div class="container ct__in">
+      <div class="ct__info">
+        <div class="ct__row" data-reveal><p class="label">{s.form.phone}</p><a class="h2" href={`tel:${COMPANY.tel}`}>{COMPANY.phone}</a></div>
+        <div class="ct__row" data-reveal><p class="label">{s.form.email}</p><a class="h2" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
+        <div class="ct__row" data-reveal><p class="label">{s.common.address}</p><p class="h3">{COMPANY.street}, {COMPANY.city}<br />{COMPANY.country[lang]}</p></div>
+        <div class="ct__row" data-reveal><p class="label">{s.contact.hours}</p><p>{s.contact.hoursVal}</p></div>
+        <div class="ct__btns" data-reveal>
+          <Button href={COMPANY.whatsapp} external>WhatsApp</Button>
+          <Button href={path('partner', lang)} variant="ghost">{s.nav.partner}</Button>
+        </div>
+      </div>
+      <div class="ct__map" data-map={mapSrc}>
+        <button class="ct__mapbtn" data-map-load>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span>{s.contact.map}</span>
+          <small>{s.contact.mapNote}</small>
+        </button>
+      </div>
+    </div>
+  </section>
+  <FinalCTA lang={lang} />
+</BaseLayout>
+<style>
+  .ct__in { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 96px); }
+  .ct__info { display: grid; gap: 2rem; align-content: start; }
+  .ct__row .label { color: var(--accent-text); margin-bottom: .5rem; }
+  .ct__row a.h2 { transition: color .3s; } .ct__row a.h2:hover { color: var(--accent-text); }
+  .ct__btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .ct__map { position: relative; min-height: 480px; background: var(--surface); border-radius: 4px; overflow: hidden; }
+  .ct__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.6) sepia(.25) contrast(.95); }
+  .ct__mapbtn { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; background: none; border: 0; color: var(--accent-text); }
+  .ct__mapbtn span { font-weight: 600; color: var(--fg); }
+  .ct__mapbtn small { color: var(--fg-2); max-width: 30ch; text-align: center; }
+  @media (max-width: 900px) { .ct__in { grid-template-columns: 1fr; } }
+</style>
+<script>
+  document.querySelector('[data-map-load]')?.addEventListener('click', (e) => {
+    const box = (e.currentTarget as HTMLElement).closest('[data-map]') as HTMLElement;
+    const f = document.createElement('iframe');
+    f.src = box.dataset.map!; f.loading = 'lazy'; f.title = 'Google Maps — Sipline'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    box.innerHTML = ''; box.appendChild(f);
+  });
+</script>

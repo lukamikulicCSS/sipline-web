@@ -1,0 +1,11 @@
+---
+/* Valovita linija iz logotipa — potpis stranice. data-wave-draw = iscrtava se na scroll. */
+interface Props { class?: string; draw?: boolean; stroke?: number; color?: string }
+const { class: cls = '', draw = true, stroke = 2, color = 'currentColor' } = Astro.props;
+---
+<svg class={`wave ${cls}`} viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" data-wave-draw={draw ? '' : undefined}>
+  <path d="M0 24 C 120 6, 240 6, 360 20 S 600 38, 720 24 S 960 4, 1080 18 S 1170 28, 1200 22" fill="none" style={`stroke:${color}`} stroke-width={stroke} stroke-linecap="round" vector-effect="non-scaling-stroke" />
+</svg>
+<style>
+  .wave { width: 100%; height: 24px; overflow: visible; }
+</style>

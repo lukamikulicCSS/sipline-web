@@ -1,0 +1,168 @@
+---
+import Logo from '../ui/Logo.astro';
+import { brands } from '../../data/brands';
+import { path, other, type Lang } from '../../i18n/routes';
+import { t, COMPANY } from '../../i18n/strings';
+interface Props { lang: Lang; alt: string; theme?: 'light' | 'dark' }
+const { lang, alt } = Astro.props;
+const s = t(lang);
+const cur = Astro.url.pathname;
+const nav = [
+  { href: path('home', lang), label: lang === 'hr' ? 'Naslovnica' : 'Home', exact: true },
+  { href: path('about', lang), label: s.nav.about },
+  { href: path('forBrands', lang), label: s.nav.forBrands },
+  { href: path('contact', lang), label: s.nav.contact }
+];
+const isOn = (href: string, exact = false) => (exact ? cur === href : cur.startsWith(href));
+const promo = lang === 'hr'
+  ? { b: 'Katalog proizvoda 2026.', t: 'Vina, sokovi, ledena kava i biljni napici na jednom mjestu', l: 'Preuzmi katalog (PDF) →' }
+  : { b: 'Product catalogue 2026', t: 'Wines, juices, iced coffee and plant-based drinks in one place', l: 'Download catalogue (PDF) →' };
+---
+<div class="promo">
+  <div class="container promo__in">
+    <b class="promo__b">{promo.b}</b>
+    <span class="promo__t">{promo.t}</span>
+    <a href={COMPANY.catalog} download class="promo__l">{promo.l}</a>
+  </div>
+</div>
+
+<div class="util">
+  <div class="container util__in">
+    <span class="util__addr">{COMPANY.street}, {COMPANY.city}, {COMPANY.country[lang]}</span>
+    <nav class="util__nav" aria-label={lang === 'hr' ? 'Brzi linkovi' : 'Quick links'}>
+      <a href={path('partner', lang)}>{s.nav.partner}</a>
+      <a href={path('forBrands', lang)}>{s.nav.forBrands}</a>
+      <a href={`tel:${COMPANY.tel}`}>{COMPANY.phone}</a>
+      <a href={COMPANY.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={alt} hreflang={other(lang)} class="util__lang">{lang === 'hr' ? 'EN' : 'HR'}</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="container hdr__in">
+    <a href={path('home', lang)} class="hdr__logo" aria-label="Sipline — home">
+      <Logo />
+      <span class="hdr__claim">{lang === 'hr' ? 'Pravi brendovi · Pouzdana distribucija' : 'Real brands · Reliable distribution'}</span>
+    </a>
+
+    <nav class="hdr__nav" aria-label={lang === 'hr' ? 'Glavna navigacija' : 'Main navigation'}>
+      <a href={nav[0].href} class={`hdr__link ${isOn(nav[0].href, true) ? 'is-on' : ''}`}>{nav[0].label}</a>
+      <div class="hmega" data-hmega>
+        <button class={`hdr__link hmega__btn ${cur.includes('/brendovi') || cur.includes('/brands') ? 'is-on' : ''}`} aria-expanded="false" aria-controls="hmega-panel">
+          {s.nav.brands}
+          <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <div class="hmega__panel" id="hmega-panel">
+          <div class="hmega__grid">
+            {brands.map((b) => (
+              <a href={path('brand', lang, b.slug)} class="hmega__item" style={`--a:${b.accent}`}>
+                <span class="hmega__img"><img src={b.hero[0]} alt="" loading="lazy" decoding="async" /></span>
+                <span class="hmega__name">{b.name}</span>
+                <span class="hmega__grp">{b.group}</span>
+              </a>
+            ))}
+          </div>
+          <a href={path('brands', lang)} class="arrow-link hmega__all">{s.nav.allBrands} →</a>
+        </div>
+      </div>
+      {nav.slice(1).map((n) => <a href={n.href} class={`hdr__link ${isOn(n.href) ? 'is-on' : ''}`}>{n.label}</a>)}
+    </nav>
+
+    <a href={path('partner', lang)} class="btn hdr__cta">{s.nav.partner}</a>
+    <button class="hdr__burger" aria-label={s.nav.menu} aria-expanded="false" aria-controls="mmenu" data-burger>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true" data-mmenu>
+  <div class="container mmenu__in">
+    <ul class="mmenu__list">
+      <li><a href={path('home', lang)}>{nav[0].label}</a></li>
+      <li><a href={path('brands', lang)}>{s.nav.brands}</a></li>
+      {nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      <li><a href={path('partner', lang)} class="is-cta">{s.nav.partner}</a></li>
+    </ul>
+    <div class="mmenu__brands">
+      {brands.map((b) => <a href={path('brand', lang, b.slug)}>{b.name}</a>)}
+    </div>
+    <div class="mmenu__contact">
+      <a href={`tel:${COMPANY.tel}`}>{COMPANY.phone}</a>
+      <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+      <a href={alt}>{lang === 'hr' ? 'English' : 'Hrvatski'}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .promo { background: var(--vino); color: var(--pergament); font-size: .875rem; }
+  .promo__in { min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; padding-block: .35rem; text-align: center; }
+  .promo__b { font-family: var(--font-display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pergament); }
+  .promo__t { opacity: .82; }
+  .promo__l { font-weight: 600; border-bottom: 1px solid currentColor; }
+  .promo__l:hover { color: var(--mesing-svj); }
+
+  .util { background: var(--tinta); color: #CFC3B4; font-size: .8125rem; }
+  .util__in { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .util__nav { display: flex; gap: 1.6rem; }
+  .util__nav a { transition: color .25s; }
+  .util__nav a:hover { color: #fff; }
+  .util__lang { font-weight: 700; color: var(--pergament); }
+
+  .hdr { position: sticky; top: 0; z-index: 80; background: var(--krem-svj); border-bottom: 1px solid var(--line); transition: box-shadow .3s; }
+  .hdr.is-scrolled { box-shadow: 0 10px 30px -18px rgba(42, 37, 34, .35); }
+  .hdr__in { height: var(--header-h); display: flex; align-items: center; gap: 2rem; }
+  .hdr__logo { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .25rem; font-size: 1.75rem; color: var(--tinta); flex: none; }
+  .hdr__claim { font-family: var(--font-display); font-size: .62rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-2); }
+  .hdr__nav { display: flex; align-items: center; gap: .3rem; margin-left: auto; }
+  .hdr__link { font-family: var(--font-display); font-size: .95rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .4rem;
+    background: none; border: 0; padding: .65rem .9rem; border-radius: 4px; transition: background .25s, color .25s; }
+  .hdr__link:hover { color: var(--vino); }
+  .hdr__link.is-on { background: color-mix(in srgb, var(--vino) 9%, transparent); color: var(--vino); }
+  .hdr__cta { padding: .75rem 1.15rem; font-size: .85rem; }
+  .hdr__burger { display: none; width: 46px; height: 46px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); position: relative; margin-left: auto; }
+  .hdr__burger span { position: absolute; left: 13px; right: 13px; height: 2px; background: currentColor; transition: transform .4s var(--ease-out); }
+  .hdr__burger span:first-child { top: 18px; } .hdr__burger span:last-child { top: 26px; }
+  :global(.is-menu) .hdr__burger span:first-child { transform: translateY(4px) rotate(45deg); }
+  :global(.is-menu) .hdr__burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+  .hmega { position: relative; }
+  .hmega__btn svg { transition: transform .3s; }
+  .hmega__panel { position: absolute; top: calc(100% + 18px); left: 50%; width: min(880px, 92vw); transform: translate(-50%, 8px);
+    background: var(--krem-svj); color: var(--tinta); border: 1px solid var(--line); border-radius: 8px; padding: 1rem;
+    box-shadow: 0 30px 60px -24px rgba(42,37,34,.3); opacity: 0; visibility: hidden; transition: opacity .25s, transform .35s var(--ease-out), visibility .25s; }
+  .hmega__panel::before { content: ""; position: absolute; inset: -20px 0 auto; height: 20px; }
+  .hmega.is-open .hmega__panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .hmega.is-open .hmega__btn svg { transform: rotate(180deg); }
+  .hmega__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; }
+  .hmega__item { display: grid; gap: .15rem; padding: .7rem; border-radius: 6px; transition: background .25s; }
+  .hmega__item:hover { background: color-mix(in srgb, var(--a) 10%, var(--surface)); }
+  .hmega__img { height: 110px; display: grid; place-items: center; }
+  .hmega__img img { max-height: 100px; width: auto; transition: transform .5s var(--ease-out); }
+  .hmega__item:hover .hmega__img img { transform: translateY(-6px); }
+  .hmega__name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+  .hmega__grp { font-size: .75rem; color: var(--tinta-2); }
+  .hmega__all { margin: .6rem .7rem .2rem; font-size: .95rem; }
+
+  .mmenu { position: fixed; inset: 0; z-index: 79; background: var(--krem-svj); color: var(--tinta); transform: translateY(-100%); transition: transform .6s var(--ease-sip); visibility: hidden; }
+  .mmenu.is-open { transform: none; visibility: visible; }
+  .mmenu__in { padding-top: calc(var(--header-h) + 3vh); height: 100%; display: flex; flex-direction: column; gap: 2rem; overflow-y: auto; padding-bottom: 6rem; }
+  .mmenu__list { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line); }
+  .mmenu__list a { display: block; padding: .9rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .mmenu__list a.is-cta { color: var(--vino); }
+  .mmenu__brands { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; color: var(--tinta-2); }
+  .mmenu__contact { display: grid; gap: .4rem; font-weight: 600; }
+
+  @media (max-width: 1080px) {
+    .hdr__nav, .hdr__cta, .util__addr { display: none; }
+    .hdr__burger { display: block; }
+    .util__in { justify-content: center; }
+    :global(.is-menu) .hdr { position: fixed; left: 0; right: 0; }
+  }
+  @media (max-width: 640px) {
+    .promo__t { display: none; }
+    .util { display: none; }
+    .hdr__claim { display: none; }
+  }
+</style>

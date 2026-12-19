@@ -1,0 +1,42 @@
+---
+/* Traka s logotipima brendova koji se vrte (po uzoru na "Generalni uvoznik" kod Magme). */
+import { brands } from '../../data/brands';
+import { path, type Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const list = brands.filter((b) => !b.restricted);
+const row = [...list, ...list];
+---
+<section class="band" aria-label={lang === 'hr' ? 'Naši brendovi' : 'Our brands'}>
+  <p class="band__label">{lang === 'hr' ? 'Uvoznik i distributer' : 'Importer and distributor'}</p>
+  <div class="band__viewport">
+    <div class="band__track">
+      {[0, 1].map((k) => (
+        <ul class="band__set" aria-hidden={k === 1 ? 'true' : undefined}>
+          {row.map((b) => (
+            <li>
+              <a href={path('brand', lang, b.slug)} class="band__item" tabindex={k === 1 ? -1 : undefined}>
+                {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span class="band__word">{b.logoText}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; background: var(--surface); border-block: 1px solid var(--line); }
+  .band__label { margin: 0; padding: 0 clamp(16px, 2.4vw, 36px); font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); white-space: nowrap; border-right: 1px solid var(--line); align-self: stretch; display: flex; align-items: center; }
+  .band__viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .band__track { display: flex; width: max-content; animation: band 50s linear infinite; }
+  .band:hover .band__track { animation-play-state: paused; }
+  .band__set { display: flex; list-style: none; margin: 0; padding: 0; }
+  .band__item { height: 112px; width: clamp(150px, 15vw, 220px); display: grid; place-items: center; border-right: 1px solid var(--line); }
+  .band__item img { max-height: 64px; max-width: 72%; width: auto; object-fit: contain; filter: grayscale(.35); opacity: .85; transition: filter .3s, opacity .3s, transform .4s var(--ease-out); }
+  .band__item:hover img { filter: none; opacity: 1; transform: scale(1.06); }
+  .band__word { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: .14em; color: var(--tinta); opacity: .8; }
+  @keyframes band { to { transform: translateX(-50%); } }
+  @media (max-width: 640px) { .band { grid-template-columns: 1fr; } .band__label { border-right: 0; border-bottom: 1px solid var(--line); padding-block: .7rem; justify-content: center; } .band__item { height: 88px; } }
+</style>

@@ -1,0 +1,102 @@
+---
+/* Hero po uzoru na Magmu: tamna pozadina (video kad se doda), oznaka, kondenzirani naslov,
+   dva gumba i kartice sa statistikom. Desno ravnopravan kolaž brendova (Waka se ne prikazuje). */
+import Button from '../ui/Button.astro';
+import { brands } from '../../data/brands';
+import { t } from '../../i18n/strings';
+import { path, type Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const video = import.meta.env.PUBLIC_HERO_VIDEO || '';
+const order = ['mindo', 'rio', 'emporia', 'body-and-future', 'rodeo'];
+const items = order.map((o) => brands.find((b) => b.slug === o)!);
+const stats = lang === 'hr'
+  ? [{ n: '6', l: 'brendova' }, { n: '60+', l: 'proizvoda' }, { n: 'BiH', l: 'distribucija' }]
+  : [{ n: '6', l: 'brands' }, { n: '60+', l: 'products' }, { n: 'BiH', l: 'distribution' }];
+const copy = lang === 'hr'
+  ? { badge: 'Uvoznik i distributer pića · Široki Brijeg', lead: 'Uvozimo i distribuiramo provjerene brendove pića za <b>trgovine</b> i <b>HoReCa</b> objekte diljem Bosne i Hercegovine.', more: 'Pogledajte brendove' }
+  : { badge: 'Beverage importer and distributor · Široki Brijeg', lead: 'We import and distribute proven beverage brands for <b>retail</b> and <b>HoReCa</b> across Bosnia and Herzegovina.', more: 'Explore our brands' };
+---
+<section class="mh on-dark" data-mh>
+  <div class="mh__bg" aria-hidden="true">
+    {video && <video class="mh__video" src={video} muted loop playsinline autoplay preload="metadata"></video>}
+    <div class="mh__shade"></div>
+  </div>
+
+  <div class="container mh__in">
+    <div class="mh__copy">
+      <p class="mh__badge" data-hero-in>{copy.badge}</p>
+      <h1 class="mh__title" data-hero-in set:html={lang === 'hr' ? 'Pravi brendovi.<br><span>Pouzdana distribucija.</span>' : 'Real brands.<br><span>Reliable distribution.</span>'} />
+      <p class="mh__lead" data-hero-in set:html={copy.lead} />
+      <div class="mh__ctas" data-hero-in>
+        <Button href={path('partner', lang)} arrow>{s.nav.partner}</Button>
+        <Button href="#brendovi" variant="ghost">{copy.more}</Button>
+      </div>
+    </div>
+
+    {!video && (
+      <ul class="mh__row" aria-label={s.nav.brands}>
+        {items.map((b, i) => (
+          <li class="mh__item" style={`--d:${[0.6, 0.8, 1, 0.74, 0.54][i]};--glow:${b.glow}`} data-hero-prod>
+            <a href={path('brand', lang, b.slug)} class="mh__link">
+              <img src={b.hero[0]} alt={`${b.name} — ${b.products[0].name}`} decoding="async" fetchpriority={i === 2 ? 'high' : undefined} />
+              <span class="mh__tag">{b.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <dl class="mh__stats" data-hero-in>
+      {stats.map((x) => <div class="mh__stat"><dt>{x.n}</dt><dd>{x.l}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .mh { position: relative; overflow: hidden; padding-block: clamp(56px, 8vh, 96px) clamp(40px, 6vh, 72px); }
+  .mh__bg { position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 55% 80% at 78% 55%, #4a1420 0%, transparent 70%), linear-gradient(120deg, #1a1312 0%, #2a1416 55%, #3a1018 100%); }
+  .mh__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mh__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,17,16,.9) 0%, rgba(20,17,16,.55) 50%, rgba(20,17,16,.25) 100%); }
+  .mh__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; align-items: center; }
+  .mh__copy { display: grid; gap: 1.4rem; justify-items: start; }
+  .mh__badge { margin: 0; display: inline-block; padding: .45rem .8rem; background: var(--vino); color: var(--pergament); font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; border-radius: 3px; }
+  .mh__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 4.9vw, 4.7rem); line-height: .95; letter-spacing: -.005em; }
+  .mh__title :global(span) { color: var(--mesing-svj); }
+  .mh__lead { margin: 0; max-width: 46ch; font-size: clamp(1.02rem, 1.2vw, 1.15rem); line-height: 1.65; color: #D8CCBD; }
+  .mh__lead :global(b) { color: var(--pergament); }
+  .mh__ctas { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: .4rem; }
+
+  .mh__row { list-style: none; margin: 0; padding: 0; height: min(52vh, 480px); display: flex; align-items: flex-end; justify-content: center; position: relative; }
+  .mh__row::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: -6%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(210,176,122,.22), transparent); }
+  .mh__item { position: relative; height: calc(100% * var(--d)); margin: 0 -1.4%; }
+  .mh__item:nth-child(3) { z-index: 3; } .mh__item:nth-child(2), .mh__item:nth-child(4) { z-index: 2; }
+  .mh__link { display: block; height: 100%; position: relative; }
+  .mh__link img { height: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 24px 24px rgba(0,0,0,.45)); transition: transform .5s var(--ease-out); }
+  .mh__link:hover img, .mh__link:focus-visible img { transform: translateY(-12px); }
+  .mh__tag { position: absolute; left: 50%; top: -10px; transform: translate(-50%, 6px); padding: .3rem .7rem; border-radius: 3px; background: var(--pergament); color: var(--tinta); font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; white-space: nowrap; opacity: 0; transition: opacity .3s, transform .4s var(--ease-out); pointer-events: none; }
+  .mh__link:hover .mh__tag, .mh__link:focus-visible .mh__tag { opacity: 1; transform: translate(-50%, -6px); }
+
+  .mh__stats { grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; max-width: 760px; }
+  .mh__stat { padding: 1.1rem 1.3rem; background: rgba(242, 234, 223, .06); border: 1px solid rgba(242, 234, 223, .1); border-radius: 6px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .mh__stat dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 2.6vw, 2.4rem); line-height: 1; }
+  .mh__stat dd { margin: .35rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #B9AC9C; }
+
+  @media (max-width: 960px) {
+    .mh__in { grid-template-columns: 1fr; }
+    .mh__row { height: 34vh; min-height: 220px; }
+    .mh__item { margin: 0 -2.6%; }
+    .mh__stats { gap: .5rem; } .mh__stat { padding: .9rem; }
+  }
+</style>
+
+<script>
+  import { gsap, reduced } from '../../lib/main';
+  const root = document.querySelector<HTMLElement>('[data-mh]');
+  if (root && !reduced()) {
+    gsap.from(root.querySelectorAll('[data-hero-in]'), { y: 22, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.1 });
+    gsap.from(root.querySelectorAll('[data-hero-prod]'), { yPercent: 25, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: { each: 0.07, from: 'center' }, delay: 0.2 });
+  }
+</script>

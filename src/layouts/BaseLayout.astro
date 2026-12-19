@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Overlays from '../components/layout/Overlays.astro';
+import { t, COMPANY } from '../i18n/strings';
+import type { Lang } from '../i18n/routes';
+import fontUrl from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+
+interface Props {
+  lang: Lang;
+  alt: string;            // URL iste stranice na drugom jeziku
+  title?: string;
+  description?: string;
+  headerTheme?: 'light' | 'dark';
+  noindex?: boolean;
+  bodyClass?: string;
+  ogImage?: string;
+}
+const { lang, alt, title, description, headerTheme = 'light', noindex = false, bodyClass = '', ogImage = '/og/sipline-og.jpg' } = Astro.props;
+const s = t(lang);
+const fullTitle = title ? `${title} — Sipline` : s.meta.title;
+const desc = description ?? s.meta.description;
+const site = Astro.site ?? new URL('https://sipline.eu');
+const canonical = new URL(Astro.url.pathname, site).href;
+const altUrl = new URL(alt, site).href;
+const hrUrl = lang === 'hr' ? canonical : altUrl;
+const enUrl = lang === 'en' ? canonical : altUrl;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  name: COMPANY.name,
+  url: site.href,
+  logo: new URL('/images/logos/sipline.svg', site).href,
+  email: COMPANY.email,
+  telephone: COMPANY.tel,
+  address: { '@type': 'PostalAddress', streetAddress: COMPANY.street, postalCode: '88220', addressLocality: 'Široki Brijeg', addressCountry: 'BA' },
+  brand: ['Emporia', 'Rio', 'Body&Future', 'Mindo', 'Rodeo'].map((n) => ({ '@type': 'Brand', name: n }))
+};
+---
+<!doctype html>
+<html lang={lang === 'hr' ? 'hr' : 'en'} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="hr" href={hrUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={hrUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#F2EADF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sipline" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, site).href} />
+    <meta property="og:locale" content={lang === 'hr' ? 'hr_BA' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      try { if (!sessionStorage.getItem('sip-loaded')) document.documentElement.classList.add('first-visit'); if (sessionStorage.getItem('sip-trans') === '1') document.documentElement.classList.add('is-entering'); } catch (e) {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass} data-lang={lang}>
+    <a href="#main" class="sr-only">{s.common.skip}</a>
+    <Header lang={lang} alt={alt} theme={headerTheme} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} alt={alt} />
+    <Overlays lang={lang} />
+    <script>
+      import { boot } from '../lib/main';
+      boot();
+    </script>
+  </body>
+</html>

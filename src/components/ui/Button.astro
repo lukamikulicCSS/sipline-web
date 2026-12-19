@@ -1,0 +1,14 @@
+---
+interface Props { href: string; variant?: 'primary' | 'ghost' | 'light'; magnetic?: boolean; arrow?: boolean; class?: string; external?: boolean; download?: boolean }
+const { href, variant = 'primary', arrow = false, class: cls = '', external = false, download = false } = Astro.props;
+const v = variant === 'primary' ? '' : `btn--${variant}`;
+---
+<a href={href} class={`btn ${v} ${cls}`}
+   target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} download={download ? '' : undefined}>
+  <span><slot /></span>
+  {arrow && (
+    <span class="btn__ico" aria-hidden="true">
+      <svg width="14" height="10" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </span>
+  )}
+</a>

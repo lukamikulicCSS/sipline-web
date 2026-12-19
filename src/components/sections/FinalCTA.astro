@@ -1,0 +1,30 @@
+---
+import Button from '../ui/Button.astro';
+import Wave from '../ui/Wave.astro';
+import { t, COMPANY } from '../../i18n/strings';
+import { path, type Lang } from '../../i18n/routes';
+interface Props { lang: Lang; title?: string; sub?: string; brand?: string }
+const { lang, title, sub, brand } = Astro.props;
+const s = t(lang);
+const partnerHref = path('partner', lang) + (brand ? `?brand=${brand}` : '');
+---
+<section class="fcta section">
+  <div class="container fcta__in">
+    <h2 class="display fcta__title" data-split set:html={title ?? s.home.ctaTitle} />
+    <p class="lead fcta__sub" data-reveal>{sub ?? s.home.ctaSub}</p>
+    <div class="fcta__btns" data-reveal>
+      <Button href={partnerHref} magnetic>{s.nav.partner}</Button>
+      <Button href={COMPANY.whatsapp} variant="ghost" external arrow={false}>WhatsApp</Button>
+      <Button href={`tel:${COMPANY.tel}`} variant="ghost" arrow={false}>{COMPANY.phone}</Button>
+      <a href={COMPANY.catalog} class="wave-link" download>{s.common.catalog} ↓</a>
+    </div>
+    <Wave class="fcta__wave" color="#5B0F1F" stroke={1.5} />
+  </div>
+</section>
+<style>
+  .fcta__in { display: grid; justify-items: center; text-align: center; gap: 1.6rem; }
+  .fcta__title { max-width: 14ch; }
+  .fcta__sub { margin-inline: auto; text-align: center; }
+  .fcta__btns { display: flex; gap: 1rem 1.25rem; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: .8rem; }
+  .fcta__wave { margin-top: clamp(48px, 7vw, 96px); max-width: 520px; }
+</style>

@@ -1,0 +1,130 @@
+---
+import { brands } from '../../data/brands';
+import { t } from '../../i18n/strings';
+import type { Lang } from '../../i18n/routes';
+interface Props { lang: Lang; kind: 'partner' | 'brand'; dark?: boolean }
+const { lang, kind, dark = false } = Astro.props;
+const f = t(lang).form;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const cats = lang === 'hr' ? ['Vino i alkohol', 'Sokovi i vode', 'Kava i čaj', 'Energetska pića', 'Biljni i funkcionalni napici', 'Ostalo'] : ['Wine and spirits', 'Juices and waters', 'Coffee and tea', 'Energy drinks', 'Plant-based and functional', 'Other'];
+---
+<form class={`form ${dark ? 'form--dark' : ''}`} data-form={kind} data-lang={lang} novalidate
+  data-msg-required={f.required} data-msg-email={f.invalidEmail} data-msg-consent={f.consentReq} data-msg-sending={f.sending} data-msg-fail={f.fail}>
+  <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <input type="hidden" name="lang" value={lang} />
+
+  {kind === 'partner' ? (
+    <div class="form__grid">
+      <div class="field span2"><label for="f-company">{f.company} *</label><input id="f-company" name="company" required autocomplete="organization" /><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="f-type">{f.type} *</label>
+        <select id="f-type" name="type" required><option value="">—</option>{f.types.map((x) => <option>{x}</option>)}</select><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="f-city">{f.city} *</label><input id="f-city" name="city" required autocomplete="address-level2" /><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="f-person">{f.person} *</label><input id="f-person" name="person" required autocomplete="name" /><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="f-phone">{f.phone} *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+387 6x xxx xxx" /><p class="err" aria-live="polite"></p></div>
+      <div class="field span2"><label for="f-email">{f.email} *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="ime@objekt.ba" /><p class="err" aria-live="polite"></p></div>
+      <fieldset class="field span2 brands-pick"><legend>{f.brands}</legend>
+        <div class="chips">{brands.map((b) => <label class="chip"><input type="checkbox" name="brands" value={b.slug} />{b.name}</label>)}</div>
+      </fieldset>
+      <div class="field span2"><label for="f-msg">{f.message}</label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+    </div>
+  ) : (
+    <div class="form__grid">
+      <div class="field span2"><label for="b-name">{f.brandName} *</label><input id="b-name" name="company" required autocomplete="organization" /><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="b-country">{f.country} *</label><input id="b-country" name="country" required autocomplete="country-name" /><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="b-cat">{f.category} *</label><select id="b-cat" name="category" required><option value="">—</option>{cats.map((c) => <option>{c}</option>)}</select><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="b-person">{f.person} *</label><input id="b-person" name="person" required autocomplete="name" /><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="b-phone">{f.phone}</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" /></div>
+      <div class="field"><label for="b-email">{f.email} *</label><input id="b-email" name="email" type="email" required autocomplete="email" /><p class="err" aria-live="polite"></p></div>
+      <div class="field"><label for="b-web">{f.web}</label><input id="b-web" name="web" type="url" placeholder="https://" /></div>
+      <div class="field span2"><label for="b-msg">{f.message}</label><textarea id="b-msg" name="message" rows="4"></textarea></div>
+    </div>
+  )}
+
+  <label class="consent"><input type="checkbox" name="consent" value="1" required /> <span>{f.consent}</span></label>
+  <p class="err consent-err" aria-live="polite"></p>
+  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme={dark ? 'dark' : 'light'}></div>}
+  <div class="form__foot">
+    <button type="submit" class="btn" data-magnetic><span>{f.send}</span>
+      <svg class="arrow" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <p class="form__status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="form__ok" hidden>
+    <svg viewBox="0 0 300 40" aria-hidden="true"><path d="M5 24 C 45 6, 85 6, 120 20 S 190 38, 225 24 S 280 8, 295 18" fill="none" stroke="#D2B07A" stroke-width="3" stroke-linecap="round"/></svg>
+    <p class="h1">{f.okTitle}</p>
+    <p class="lead">{f.okText}</p>
+  </div>
+</form>
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<style>
+  .form { position: relative; display: grid; gap: 1.6rem; }
+  .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; }
+  .span2 { grid-column: span 2; }
+  .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-size: var(--fs-small); font-weight: 600; margin-bottom: .8rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .consent { display: flex; gap: .7rem; align-items: flex-start; font-size: .875rem; cursor: pointer; }
+  .consent input { margin-top: .25rem; accent-color: var(--accent-text); width: 16px; height: 16px; }
+  .consent-err { margin-top: -1rem; color: #A3142E; font-size: .8125rem; }
+  .form__foot { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .form__status { font-size: .9rem; }
+  .form__status.is-err { color: #A3142E; }
+  .form--dark .form__status.is-err, .form--dark .consent-err { color: #F2B8A8; }
+  .form__ok { position: absolute; inset: 0; background: inherit; display: grid; align-content: center; gap: 1rem; }
+  .form__ok[hidden] { display: none; }
+  .form__ok svg { width: 220px; }
+  .form__ok path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s var(--ease-out) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .form.is-done > :not(.form__ok) { visibility: hidden; }
+  @media (max-width: 640px) { .form__grid { grid-template-columns: 1fr; } .span2 { grid-column: auto; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
+    const kind = form.dataset.form!;
+    const msg = form.dataset;
+    // unaprijed označi brend iz ?brand=
+    const pre = new URLSearchParams(location.search).get('brand');
+    if (pre) form.querySelectorAll<HTMLInputElement>('input[name="brands"]').forEach((c) => { if (c.value === pre) c.checked = true; });
+
+    const setErr = (el: Element, text: string) => { const e = el.closest('.field')?.querySelector('.err'); if (e) e.textContent = text; };
+    form.addEventListener('input', (e) => { const el = e.target as HTMLElement; setErr(el, ''); if ((el as HTMLInputElement).name === 'consent') form.querySelector('.consent-err')!.textContent = ''; });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let ok = true; let first: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
+        if (el.name === 'consent') return;
+        const v = el.value.trim();
+        let m = '';
+        if (!v) m = msg.msgRequired!;
+        else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) m = msg.msgEmail!;
+        setErr(el, m); if (m) { ok = false; first ??= el; }
+      });
+      const consent = form.querySelector<HTMLInputElement>('input[name="consent"]')!;
+      if (!consent.checked) { form.querySelector('.consent-err')!.textContent = msg.msgConsent!; ok = false; first ??= consent; }
+      if (!ok) { first?.focus(); return; }
+
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const label = btn.querySelector('span')!; const orig = label.textContent;
+      const status = form.querySelector<HTMLElement>('.form__status')!;
+      btn.disabled = true; label.textContent = msg.msgSending!; status.textContent = ''; status.classList.remove('is-err');
+      const fd = new FormData(form);
+      const data: Record<string, unknown> = Object.fromEntries(fd.entries());
+      data.brands = fd.getAll('brands');
+      data.turnstile = fd.get('cf-turnstile-response') || '';
+      try {
+        const res = await fetch(kind === 'partner' ? '/api/partner' : '/api/brand-inquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.classList.add('is-done');
+        form.querySelector<HTMLElement>('.form__ok')!.hidden = false;
+      } catch {
+        status.textContent = msg.msgFail!; status.classList.add('is-err');
+      } finally {
+        btn.disabled = false; label.textContent = orig;
+      }
+    });
+  });
+</script>

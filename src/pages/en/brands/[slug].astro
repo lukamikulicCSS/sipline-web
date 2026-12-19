@@ -1,0 +1,7 @@
+---
+import V from '../../../views/BrandPage.astro';
+import { brands, getBrand } from '../../../data/brands';
+export function getStaticPaths() { return brands.map((b) => ({ params: { slug: b.slug } })); }
+const brand = getBrand(Astro.params.slug!);
+---
+<V lang="en" brand={brand} />

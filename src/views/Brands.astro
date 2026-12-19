@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import BrandIndex from '../components/sections/BrandIndex.astro';
+import BrandStack from '../components/sections/BrandStack.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import { path, other, type Lang } from '../i18n/routes';
+import { t } from '../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<BaseLayout lang={lang} alt={path('brands', other(lang))} title={s.nav.brands}>
+  <PageHero label={s.home.brandsLabel} title={s.home.brandsTitle} sub={s.home.brandsSub} />
+  <div class="tight"><BrandIndex lang={lang} title={false} /></div>
+  <BrandStack lang={lang} />
+  <FinalCTA lang={lang} />
+</BaseLayout>
+<style>.tight :global(.bix) { padding-top: 0; }</style>

@@ -1,0 +1,71 @@
+---
+import Logo from '../ui/Logo.astro';
+import { t, COMPANY } from '../../i18n/strings';
+import type { Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<!-- Age gate 18+ (prikazuje se samo ako nema kolačića; botovi ga ne vide) -->
+<div class="agegate" id="agegate" role="dialog" aria-modal="true" aria-labelledby="age-t" hidden>
+  <div class="agegate__box">
+    <div class="agegate__logo"><Logo /></div>
+    <p class="h2" id="age-t">{s.age.title}</p>
+    <p class="muted">{s.age.text}</p>
+    <div class="agegate__btns">
+      <button class="btn" data-age="yes">{s.age.yes}</button>
+      <button class="btn btn--ghost" data-age="no">{s.age.no}</button>
+    </div>
+    <p class="agegate__denied" hidden data-age-denied>{s.age.denied}</p>
+    <p class="agegate__fine">{s.common.responsible}</p>
+  </div>
+</div>
+
+<!-- Prijelaz između stranica: vino val preko ekrana -->
+<div class="ptrans" aria-hidden="true">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ptrans-path" d="M0 100 L0 100 Q50 100 100 100 L100 100 Z" fill="#5B0F1F"/></svg>
+</div>
+
+<!-- Loader (samo prvi posjet u sesiji) -->
+<div class="loader" id="loader" aria-hidden="true" hidden>
+  <div class="loader__logo"><Logo /></div>
+</div>
+
+<!-- Sticky kontakt na mobitelu -->
+<div class="sticky-contact" data-sticky-contact>
+  <a href={`tel:${COMPANY.tel}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    {s.common.call}
+  </a>
+  <a href={COMPANY.whatsapp} target="_blank" rel="noopener" class="is-wa">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6L3 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.6l1.2-1.2 1.8.9c-.3 1.2-1.3 1.9-2.5 1.7C11 15 8.7 12.8 8.3 10.1c-.2-1.2.6-2.2 1.7-2.5l.9 1.8-1 1" fill="currentColor"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+
+<style>
+  .agegate { position: fixed; inset: 0; z-index: 150; background: var(--bg); display: grid; place-items: center; padding: var(--gutter); }
+  .agegate[hidden] { display: none; }
+  .agegate__box { text-align: center; display: grid; justify-items: center; gap: 1.25rem; max-width: 560px; }
+  .agegate__logo { font-size: 3rem; color: var(--fg); margin-bottom: 1.5rem; }
+  .agegate__btns { display: flex; gap: .75rem; margin-top: 1rem; }
+  .agegate__denied { color: var(--accent-text); font-weight: 600; }
+  .agegate__fine { font-size: .75rem; color: var(--fg-2); margin-top: 2rem; max-width: 46ch; }
+
+  .ptrans { position: fixed; inset: 0; z-index: 140; pointer-events: none; }
+  .ptrans svg { width: 100%; height: 100%; }
+  :global(html.is-entering) .ptrans { background: #5B0F1F; }
+
+  .loader { position: fixed; inset: 0; z-index: 145; background: var(--bg); display: grid; place-items: center; }
+  .loader[hidden] { display: none; }
+  .loader__logo { font-size: clamp(3rem, 8vw, 4.5rem); color: var(--fg); }
+
+  .sticky-contact { display: none; }
+  @media (max-width: 760px) {
+    .sticky-contact { position: fixed; z-index: 70; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; transform: translateY(140%); transition: transform .6s var(--ease-out); }
+    .sticky-contact.is-on { transform: none; }
+    .sticky-contact a { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem; font-weight: 600; font-size: .9rem; background: rgba(42,34,31,.92); backdrop-filter: blur(12px); color: var(--pergament); border-radius: 999px; border: 1px solid rgba(242,234,223,.12); }
+    .sticky-contact a.is-wa { background: var(--rubin); border-color: var(--rubin); }
+  }
+</style>

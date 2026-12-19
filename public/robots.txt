@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hr/brendovi/waka/
+Disallow: /en/brands/waka/
+Sitemap: https://sipline.eu/sitemap-index.xml

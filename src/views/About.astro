@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import Wave from '../components/ui/Wave.astro';
+import { path, other, type Lang } from '../i18n/routes';
+import { t } from '../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const cities = [
+  { n: 'Široki Brijeg', x: 322, y: 470, hq: true }, { n: 'Mostar', x: 352, y: 486 }, { n: 'Sarajevo', x: 470, y: 380 },
+  { n: 'Banja Luka', x: 290, y: 160 }, { n: 'Tuzla', x: 530, y: 220 }, { n: 'Zenica', x: 430, y: 300 }, { n: 'Bihać', x: 70, y: 150 }, { n: 'Livno', x: 230, y: 410 }, { n: 'Trebinje', x: 470, y: 600 }
+];
+---
+<BaseLayout lang={lang} alt={path('about', other(lang))} title={s.nav.about}>
+  <PageHero label={s.about.label} title={s.about.title} />
+
+  <section class="ab section">
+    <div class="container ab__in">
+      <div class="ab__img" data-reveal-img>
+        <img src="/images/products/p17.webp" alt="" class="ab__b1" loading="lazy" />
+        <img src="/images/products/p51.webp" alt="" class="ab__b2" loading="lazy" />
+        <img src="/images/products/p38.webp" alt="" class="ab__b3" loading="lazy" />
+        <span class="ab__note label">[{lang === 'hr' ? 'Fotografija skladišta / tima' : 'Warehouse / team photo'}]</span>
+      </div>
+      <div class="ab__txt">
+        <p class="h2" data-split>{s.about.p1}</p>
+        <p class="muted measure" data-reveal>{s.about.p2}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vals on-dark section" data-header="dark">
+    <div class="container">
+      <p class="label vals__l" data-reveal>{s.about.valuesLabel}</p>
+      <ul class="vals__list">
+        {s.about.values.map((v, i) => (
+          <li data-reveal data-delay={i * 0.1}><span class="vals__n">0{i + 1}</span><span class="display vals__w">{v}</span></li>
+        ))}
+      </ul>
+      <Wave color="#A9844F" stroke={1.5} />
+    </div>
+  </section>
+
+  <section class="map section on-light" data-header="light">
+    <div class="container map__in">
+      <div>
+        <p class="label map__l" data-reveal>{s.about.mapLabel}</p>
+        <h2 class="h1" data-split set:html={s.about.mapTitle} />
+      </div>
+      <svg class="map__svg" viewBox="0 0 640 680" role="img" aria-label={lang === 'hr' ? 'Stilizirana karta BiH sa sjedištem u Širokom Brijegu' : 'Stylised map of BiH with HQ in Široki Brijeg'}>
+        <path class="map__bih" d="M40 90 L120 60 L200 90 L300 70 L380 100 L470 90 L560 120 L610 180 L590 260 L620 330 L570 400 L560 470 L520 540 L500 620 L440 650 L400 600 L350 540 L300 500 L250 470 L200 420 L150 360 L120 280 L60 230 L30 160 Z" fill="#E6D9C6" stroke="#A9844F" stroke-width="1.2"/>
+        {cities.map((c) => (
+          <g class={c.hq ? 'map__hq' : 'map__c'}>
+            {c.hq && <circle cx={c.x} cy={c.y} r="26" fill="none" stroke="#5B0F1F" stroke-width="1" class="map__pulse" />}
+            <circle cx={c.x} cy={c.y} r={c.hq ? 7 : 4} fill={c.hq ? '#5B0F1F' : '#2A2522'} />
+            <text x={c.x + 12} y={c.y + 4} font-size={c.hq ? 17 : 13} fill="#2A2522" font-family="Manrope Variable, sans-serif" font-weight={c.hq ? 700 : 500}>{c.n}</text>
+          </g>
+        ))}
+        {cities.filter((c) => !c.hq).map((c) => <path d={`M322 470 Q ${(322 + c.x) / 2} ${Math.min(470, c.y) - 60} ${c.x} ${c.y}`} fill="none" stroke="#5B0F1F" stroke-width="1" stroke-dasharray="3 5" opacity=".55" class="map__route" />)}
+      </svg>
+    </div>
+  </section>
+
+  <FinalCTA lang={lang} />
+</BaseLayout>
+
+<style>
+  .ab { padding-top: 0; }
+  .ab__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 100px); align-items: center; }
+  .ab__img { position: relative; aspect-ratio: 4/5; background: var(--surface); border-radius: 4px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .ab__img img { position: absolute; bottom: 8%; height: 68%; width: auto; filter: drop-shadow(0 30px 30px rgba(42,37,34,.2)); }
+  .ab__b1 { left: 50%; translate: -50% 0; z-index: 2; }
+  .ab__b2 { left: 50%; translate: -135% 0; height: 38% !important; }
+  .ab__b3 { left: 50%; translate: 45% 0; height: 46% !important; }
+  .ab__note { position: absolute; top: 1rem; left: 1rem; color: var(--fg-2); }
+  .ab__txt { display: grid; gap: 1.6rem; }
+  .vals__l { color: var(--mesing); margin-bottom: 2rem; }
+  .vals__list { list-style: none; margin: 0 0 3rem; padding: 0; }
+  .vals__list li { display: flex; align-items: baseline; gap: 2rem; padding-block: 1.6rem; border-bottom: 1px solid rgba(242,234,223,.14); }
+  .vals__n { font-family: var(--font-display); color: var(--mesing); }
+  .vals__w { font-size: clamp(2.6rem, 7vw, 6.5rem); }
+  .map__in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+  .map__l { color: var(--accent-text); margin-bottom: 1rem; }
+  .map__svg { width: 100%; height: auto; }
+  .map__pulse { transform-origin: 322px 470px; animation: pulse 2.4s var(--ease-out) infinite; }
+  @keyframes pulse { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+  .map__route { animation: dash 30s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -400; } }
+  @media (max-width: 900px) { .ab__in, .map__in { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
+import BrandBand from '../components/sections/BrandBand.astro';
+import InfoStrip from '../components/sections/InfoStrip.astro';
+import BrandStack from '../components/sections/BrandStack.astro';
+import { path, other, type Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<BaseLayout lang={lang} alt={path('home', other(lang))}>
+  <HomeHero lang={lang} />
+  <BrandBand lang={lang} />
+  <InfoStrip lang={lang} />
+  <BrandStack lang={lang} />
+</BaseLayout>

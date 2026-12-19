@@ -1,0 +1,41 @@
+---
+/* Dvije brze akcije u traci (po uzoru na "Akcijska ponuda / Cjenici" kod Magme). */
+import { path, type Lang } from '../../i18n/routes';
+import { COMPANY } from '../../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items = lang === 'hr'
+  ? [
+      { k: 'Katalog proizvoda', t: 'Cijeli asortiman na jednom mjestu', l: 'Preuzmi PDF', href: COMPANY.catalog, dl: true },
+      { k: 'Postanite partner', t: 'Ponuda za trgovine i HoReCa objekte', l: 'Pošaljite upit', href: path('partner', lang), dl: false }
+    ]
+  : [
+      { k: 'Product catalogue', t: 'The full range in one place', l: 'Download PDF', href: COMPANY.catalog, dl: true },
+      { k: 'Become a partner', t: 'Offers for retail and HoReCa', l: 'Send an enquiry', href: path('partner', lang), dl: false }
+    ];
+---
+<section class="info on-dark">
+  <div class="container info__in">
+    {items.map((x) => (
+      <div class="info__item">
+        <p class="info__k kicker">{x.k}</p>
+        <p class="info__t">{x.t}</p>
+        <a href={x.href} class="arrow-link info__l" download={x.dl ? '' : undefined}>{x.l} →</a>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .info { background: var(--noc); }
+  .info__in { display: grid; grid-template-columns: 1fr 1fr; }
+  .info__item { display: flex; align-items: center; gap: 1.4rem; padding: 1.8rem 0; flex-wrap: wrap; }
+  .info__item + .info__item { border-left: 1px solid var(--line); padding-left: 2.4rem; }
+  .info__k { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+  .info__t { margin: 0; color: var(--fg-2); }
+  .info__l { margin-left: auto; padding-right: 2rem; }
+  @media (max-width: 860px) {
+    .info__in { grid-template-columns: 1fr; }
+    .info__item + .info__item { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+    .info__l { margin-left: 0; }
+  }
+</style>

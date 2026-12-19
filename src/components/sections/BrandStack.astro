@@ -1,0 +1,98 @@
+---
+/* Brendovi kao kartice preko cijelog ekrana koje se slažu jedna na drugu dok se skrola. */
+import Button from '../ui/Button.astro';
+import { brands } from '../../data/brands';
+import { path, type Lang } from '../../i18n/routes';
+import { t } from '../../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const order = ['emporia', 'mindo', 'rio', 'body-and-future', 'rodeo', 'waka'];
+const list = order.map((o) => brands.find((b) => b.slug === o)!);
+const discover = lang === 'hr' ? 'Otkrijte brend' : 'Discover brand';
+---
+<section class="stk" id="brendovi" data-stack>
+  {list.map((b, i) => (
+    <article class={`stk__card ${b.restricted ? 'is-restricted' : ''}`} style={`--deep:${b.deep};--glow:${b.glow};--i:${i}`} data-stack-card>
+      <div class="stk__shade" aria-hidden="true"></div>
+      <div class="stk__inner">
+        <div class="stk__txt">
+          <p class="stk__idx label"><span>0{i + 1}</span> / 0{list.length}</p>
+          <div>
+            {b.logo ? <img src={b.logo} alt="" class="stk__logo" loading="lazy" /> : <span class="stk__word">{b.logoText}</span>}
+            <h3 class="display stk__name">{b.name}</h3>
+            <p class="stk__grp">{b.group}</p>
+          </div>
+          <p class="lead stk__tag">{b.tagline[lang]}</p>
+          <div class="stk__foot">
+            <Button href={path('brand', lang, b.slug)} variant="light">{discover}</Button>
+            <span class="stk__count">{b.products.length} {b.products.length === 1 ? (lang === 'hr' ? 'proizvod' : 'product') : s.brand.products}</span>
+          </div>
+          {b.restricted && <p class="stk__warn">18+ · {s.waka.text}</p>}
+        </div>
+        <div class="stk__media" aria-hidden="true">
+          <div class="stk__halo"></div>
+          {b.hero.slice(0, b.restricted ? 1 : 3).map((h, k) => <img src={h} alt="" class={`stk__p stk__p--${k + 1}`} loading="lazy" decoding="async" />)}
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .stk { position: relative; padding: 0 clamp(10px, 1.6vw, 24px) clamp(10px, 1.6vw, 24px); background: var(--bg); }
+  .stk__card:last-child { margin-bottom: 0; }
+  .stk__card { position: sticky; top: calc(var(--header-h) + var(--i) * 12px); height: calc(100svh - var(--header-h) - 70px); min-height: 560px; margin-bottom: 16vh; border-radius: 32px; overflow: hidden;
+    background: radial-gradient(ellipse 60% 80% at 75% 50%, color-mix(in srgb, var(--glow) 34%, var(--deep)) 0%, var(--deep) 62%); color: var(--pergament); transform-origin: 50% 0; }
+  .stk__shade { position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; border-radius: inherit; }
+  .stk__card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.08); pointer-events: none; }
+  .stk__inner { position: relative; height: 100%; display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; padding: clamp(28px, 4vw, 64px); }
+  .stk__txt { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 1.6rem; }
+  .stk__idx { color: rgba(242,234,223,.6); } .stk__idx span { color: var(--pergament); }
+  .stk__logo { height: clamp(48px, 5vw, 72px); width: auto; margin-bottom: 1.2rem; border-radius: 6px; }
+  .stk__word { display: inline-block; font-weight: 700; letter-spacing: .2em; font-size: 1.1rem; margin-bottom: 1.2rem; color: var(--glow); }
+  .stk__name { font-size: clamp(2.8rem, 5.6vw, 5.6rem); letter-spacing: 0; }
+  .stk__grp { font-family: var(--font-display); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: clamp(.9rem, 1.1vw, 1.05rem); color: color-mix(in srgb, var(--glow) 55%, #F2EADF); margin-top: .3rem; }
+  .stk__tag { color: rgba(242,234,223,.78); }
+  .stk__foot { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+  .stk__count { font-size: .85rem; color: rgba(242,234,223,.6); }
+  .stk__warn { font-size: .8rem; font-weight: 600; border: 1px solid rgba(242,234,223,.4); border-radius: 12px; padding: .7rem .9rem; max-width: 46ch; }
+  .stk__media { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+  .stk__halo { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 45%, transparent), transparent 70%); opacity: .8; }
+  .stk__p { position: absolute; height: 78%; max-height: 640px; width: auto; object-fit: contain; filter: drop-shadow(0 30px 34px rgba(0,0,0,.5)); }
+  .stk__p--1 { z-index: 3; }
+  .stk__p--2 { z-index: 2; height: 58%; transform: translateX(-62%) rotate(-9deg); }
+  .stk__p--3 { z-index: 1; height: 54%; transform: translateX(62%) rotate(9deg); }
+  .is-restricted .stk__p--1 { height: 56%; filter: grayscale(.4) drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+  @media (max-width: 900px) {
+    .stk__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .stk__media { order: -1; min-height: 34vh; }
+    .stk__p { height: 92%; } .stk__p--2, .stk__p--3 { height: 70%; }
+    .stk__tag { display: none; }
+    .stk__name { font-size: clamp(2.4rem, 11vw, 4rem); }
+    .stk__txt { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .stk__card { position: relative; top: auto; } }
+</style>
+
+<script>
+  import { gsap, reduced } from '../../lib/main';
+  const cards = gsap.utils.toArray<HTMLElement>('[data-stack-card]');
+  if (cards.length && !reduced()) {
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      const [p1, p2, p3] = card.querySelectorAll<HTMLElement>('.stk__p');
+      // proizvodi ulaze i lebde dok je kartica u kadru
+      const enter = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 85%', end: 'top top', scrub: 1 } });
+      if (p1) enter.from(p1, { yPercent: 40, rotate: 8, scale: 0.85, ease: 'none' }, 0);
+      if (p2) enter.from(p2, { xPercent: -30, yPercent: 30, rotate: -20, opacity: 0, ease: 'none' }, 0);
+      if (p3) enter.from(p3, { xPercent: 30, yPercent: 30, rotate: 20, opacity: 0, ease: 'none' }, 0);
+      // kad sljedeća kartica prekrije ovu: smanji i zatamni
+      if (next) {
+        const st = { trigger: next, start: 'top 70%', end: 'top 15%', scrub: true };
+        gsap.to(card, { scale: 0.92, ease: 'none', scrollTrigger: st });
+        gsap.to(card.querySelector('.stk__shade'), { opacity: 0.55, ease: 'none', scrollTrigger: { ...st } });
+      }
+    });
+  }
+</script>

@@ -1,0 +1,19 @@
+---
+interface Props { label: string; title: string; sub?: string; dark?: boolean }
+const { label, title, sub, dark = false } = Astro.props;
+---
+<section class={`ph ${dark ? 'on-dark' : ''}`} data-header={dark ? 'dark' : undefined}>
+  <div class="container">
+    <p class="label ph__label" data-reveal>{label}</p>
+    <h1 class="h1 ph__title" data-split data-split-now set:html={title} />
+    {sub && <p class="lead ph__sub" data-reveal>{sub}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph { padding-top: calc(clamp(64px, 10vw, 150px) * .6); padding-bottom: clamp(48px, 7vw, 100px); }
+  .ph__label { color: var(--accent-text); margin-bottom: 1.4rem; }
+  .on-dark .ph__label { color: var(--mesing); }
+  .ph__title { max-width: 18ch; }
+  .ph__sub { margin-top: 1.6rem; max-width: 46ch; }
+</style>

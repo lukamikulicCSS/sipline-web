@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Form from '../components/ui/Form.astro';
+import { path, other, type Lang } from '../i18n/routes';
+import { t, COMPANY } from '../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const icons = [
+  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
+  '<path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/>',
+  '<path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/>'
+];
+---
+<BaseLayout lang={lang} alt={path('forBrands', other(lang))} title={s.nav.forBrands} headerTheme="dark">
+  <PageHero label={s.forBrands.label} title={s.forBrands.title} sub={s.forBrands.sub} dark>
+    <a href="#forma" class="btn btn--light fb__jump">{s.forBrands.formTitle.replace(/<[^>]+>/g, '')}</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="h2 fb__h" data-split>{s.forBrands.offerTitle}</h2>
+      <div class="fb__grid">
+        {s.forBrands.offer.map((o, i) => (
+          <article class="fb__card" data-reveal data-delay={i * 0.08}>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E08A93" stroke-width="1.3" aria-hidden="true" set:html={icons[i]} />
+            <h3 class="h3">{o.t}</h3>
+            <p class="muted">{o.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section fb__proc">
+    <div class="container">
+      <h2 class="h2 fb__h" data-split>{s.forBrands.processTitle}</h2>
+      <ol class="fb__steps">
+        {s.forBrands.process.map((p, i) => <li data-reveal data-delay={i * 0.1}><span class="fb__n">0{i + 1}</span><span class="h3">{p}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-dark" id="forma" data-header="dark">
+    <div class="container fb__form">
+      <div>
+        <h2 class="h1" data-split set:html={s.forBrands.formTitle} />
+        <p class="lead" data-reveal style="margin-top:1.4rem">{COMPANY.email}<br />{COMPANY.phone}</p>
+      </div>
+      <Form lang={lang} kind="brand" dark />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .fb__jump { margin-top: 2.4rem; }
+  .fb__h { margin-bottom: 3rem; }
+  .fb__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .fb__card { background: var(--surface); padding: 2rem 1.6rem; border-radius: 4px; display: grid; gap: .9rem; align-content: start; min-height: 240px; }
+  .fb__proc { background: var(--surface); }
+  .fb__steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; counter-reset: s; }
+  .fb__steps li { border-top: 2px solid var(--accent-text); padding-top: 1.2rem; display: grid; gap: .6rem; }
+  .fb__n { font-family: var(--font-display); color: var(--mesing); }
+  .fb__form { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 96px); }
+  .fb__form :global(.form__ok) { background: var(--podrum); }
+  @media (max-width: 960px) { .fb__grid, .fb__steps { grid-template-columns: 1fr 1fr; } .fb__form { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .fb__grid, .fb__steps { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import Wave from '../components/ui/Wave.astro';
+import { brands, giftBoxes, type Brand } from '../data/brands';
+import { path, other, type Lang } from '../i18n/routes';
+import { t } from '../i18n/strings';
+interface Props { lang: Lang; brand: Brand }
+const { lang, brand: b } = Astro.props;
+const s = t(lang);
+const i = brands.findIndex((x) => x.slug === b.slug);
+const prev = brands[(i - 1 + brands.length) % brands.length];
+const next = brands[(i + 1) % brands.length];
+const firstSentenceEnd = b.story[lang].indexOf('. ') + 1;
+const storyLead = b.story[lang].slice(0, firstSentenceEnd);
+const storyRest = b.story[lang].slice(firstSentenceEnd).trim();
+const grapes = lang === 'hr'
+  ? [{ n: 'Žilavka', d: 'Bijela. Zelenkasto-žuta, puna, s notom badema.' }, { n: 'Blatina', d: 'Crna. Raste samo u Hercegovini. Višnja i šumsko voće.' }, { n: 'Vranac', d: 'Crna. Duboka boja, snažan i zreo.' }]
+  : [{ n: 'Žilavka', d: 'White. Greenish-yellow, full-bodied, with a note of almond.' }, { n: 'Blatina', d: 'Red. Grows only in Herzegovina. Sour cherry and forest fruit.' }, { n: 'Vranac', d: 'Red. Deep colour, powerful and ripe.' }];
+const ctaTitle = s.brand.ctaTitle.replace('{brand}', `<em>${b.name}</em>`);
+---
+<BaseLayout lang={lang} alt={path('brand', other(lang), b.slug)} title={b.name} description={`${b.name} — ${b.tagline[lang]} ${s.meta.description}`} noindex={b.restricted} bodyClass={`brand brand--${b.slug}`} ogImage={b.hero[0]}>
+  <div style={`--brand:${b.accent};--a:${b.accent};--t:${b.tint};--glow:${b.glow};--deep:${b.deep}`}>
+
+    {b.restricted && (
+      <div class="restrict" id="restrict" role="dialog" aria-modal="true" aria-labelledby="restrict-t">
+        <div class="restrict__box">
+          <p class="label">18+</p>
+          <p class="h2" id="restrict-t">{s.waka.title}</p>
+          <p class="restrict__warn">{s.waka.text}</p>
+          <div class="restrict__btns">
+            <button class="btn" data-restrict-ok>{s.waka.confirm}</button>
+            <a class="btn btn--ghost" href={path('brands', lang)}>{s.waka.back}</a>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- HERO BRENDA -->
+    <section class="bh">
+      <div class="bh__bg" aria-hidden="true"></div>
+      <div class="container bh__in">
+        <div class="bh__txt">
+          <a href={path('brands', lang)} class="label bh__back">← {s.nav.allBrands}</a>
+          {b.logo ? <img src={b.logo} alt={b.name} class="bh__logo" data-reveal /> : <p class="bh__word" data-reveal>{b.logoText}</p>}
+          <h1 class="display bh__title" data-split data-split-now>{b.name}</h1>
+          <p class="lead bh__tag" data-reveal>{b.tagline[lang]}</p>
+          <dl class="bh__meta" data-reveal>
+            <div><dt class="label">{s.brand.producer}</dt><dd>{b.producer[lang]}</dd></div>
+            <div><dt class="label">{s.brand.origin}</dt><dd>{b.origin[lang]}</dd></div>
+            <div><dt class="label">{s.brand.productsLabel}</dt><dd>{b.products.length} {b.products.length === 1 ? (lang === 'hr' ? 'proizvod' : 'product') : s.brand.products}</dd></div>
+          </dl>
+        </div>
+        <div class={`bh__media ${b.restricted ? 'is-restricted' : ''}`}>
+          {b.video && <video class="bh__video" src={b.video} muted loop playsinline autoplay preload="none" aria-hidden="true"></video>}
+          <div class="bh__ring" aria-hidden="true"></div>
+          {b.hero.slice(0, b.restricted ? 1 : 3).map((h, k) => (
+            <img src={h} alt={k === 0 ? b.products[0].name : ''} class={`bh__p bh__p--${k + 1}`} data-parallax={k === 0 ? 6 : k === 1 ? 14 : 10} decoding="async" fetchpriority={k === 0 ? 'high' : undefined} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIČA -->
+    <section class="story section">
+      <div class="container story__in">
+        <p class="label story__label" data-reveal>{s.brand.storyLabel}</p>
+        <div>
+          <p class="h2 story__lead" data-split>{storyLead}</p>
+          {storyRest && <p class="story__rest muted" data-reveal>{storyRest}</p>}
+        </div>
+      </div>
+    </section>
+
+    {b.slug === 'emporia' && (
+      <section class="grapes on-dark section" data-header="dark">
+        <div class="container">
+          <h2 class="h1 grapes__t" data-split set:html={s.brand.grapesTitle} />
+          <div class="grapes__row">
+            {grapes.map((g, k) => (
+              <article class="grape" data-reveal data-delay={k * 0.1}>
+                <span class="grape__n">0{k + 1}</span>
+                <h3 class="h2">{g.n}</h3>
+                <p class="muted">{g.d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- PROIZVODI -->
+    <section class="prods section">
+      <div class="container prods__head">
+        <div>
+          <p class="label prods__label" data-reveal>{s.brand.productsLabel}</p>
+          <h2 class="h1" data-split set:html={s.brand.productsTitle} />
+        </div>
+        <div class="prods__nav" data-reveal>
+          <span class="label muted prods__drag">{s.brand.drag} ⟷</span>
+          <button class="prods__btn" data-prev aria-label="←"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M18 6H2M7 1L2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button class="prods__btn" data-next aria-label="→"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+      </div>
+      <div class="prods__track" data-track tabindex="0" aria-label={s.brand.productsTitle.replace(/<[^>]+>/g, '')}>
+        {b.products.map((p) => (
+          <article class="prod">
+            <div class="prod__img"><img src={p.img} alt={p.name} loading="lazy" decoding="async" /></div>
+            <div class="prod__info">
+              {p.cat && <p class="label prod__cat">{p.cat[lang]}</p>}
+              <h3 class="prod__name">{p.name}</h3>
+              <p class="prod__pack"><span class="muted">{s.brand.pack}:</span> {p.pack}</p>
+              {p.ean && (
+                <details class="prod__ean">
+                  <summary>{s.brand.code}</summary>
+                  <code>{p.ean}</code>
+                </details>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="container"><div class="prods__bar"><span data-bar></span></div></div>
+    </section>
+
+    {b.slug === 'emporia' && (
+      <section class="boxes section">
+        <div class="container boxes__in">
+          <div>
+            <h2 class="h1" data-split set:html={s.brand.boxesTitle} />
+            <p class="lead" data-reveal>{s.brand.boxesSub}</p>
+          </div>
+          <div class="boxes__imgs">
+            {giftBoxes.slice(1, 4).map((g, k) => <div class="boxes__img" data-reveal data-delay={k * 0.1}><img src={g.img} alt={g.name} loading="lazy" /></div>)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <FinalCTA lang={lang} title={ctaTitle} sub={s.brand.ctaSub} brand={b.slug} />
+
+    <nav class="bnav container" aria-label="Brendovi">
+      <a href={path('brand', lang, prev.slug)} class="bnav__a">
+        <span class="label muted">← {s.common.prev}</span>
+        <span class="h2">{prev.name}</span>
+      </a>
+      <a href={path('brand', lang, next.slug)} class="bnav__a bnav__a--next">
+        <span class="label muted">{s.common.next} →</span>
+        <span class="h2">{next.name}</span>
+      </a>
+    </nav>
+    <div class="container"><Wave color="var(--brand)" stroke={1.5} /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* hero */
+  .bh { position: relative; padding-top: 3vh; padding-bottom: 3vh; min-height: calc(100svh - var(--header-h) - 74px); display: flex; align-items: center; overflow: hidden; }
+  .bh__bg { position: absolute; inset: 0; background: radial-gradient(ellipse 45% 60% at 72% 58%, color-mix(in srgb, var(--glow) 22%, transparent) 0%, transparent 70%), var(--pergament); }
+  .bh__in { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center; }
+  .bh__txt { display: grid; gap: 1.4rem; justify-items: start; }
+  .bh__back { color: var(--fg-2); transition: color .3s; } .bh__back:hover { color: var(--brand); }
+  .bh__logo { height: clamp(70px, 9vw, 120px); width: auto; margin-top: 1rem; }
+  .bh__word { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .2em; font-weight: 600; color: var(--brand); }
+  .bh__title { color: var(--fg); }
+  .bh__meta { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .bh__meta dt { color: var(--brand); margin-bottom: .3rem; }
+  .bh__meta dd { margin: 0; font-weight: 500; }
+  .bh__media { position: relative; height: min(78vh, 760px); display: flex; align-items: flex-end; justify-content: center; }
+  .bh__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  .bh__ring { position: absolute; left: 50%; bottom: 4%; width: 78%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); }
+  .bh__ring::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: color-mix(in srgb, var(--brand) 9%, transparent); }
+  .bh__p { position: absolute; bottom: 6%; height: 82%; width: auto; max-width: 60%; object-fit: contain; filter: drop-shadow(0 30px 26px rgba(42,37,34,.22)); }
+  .bh__p--1 { z-index: 3; left: 50%; translate: -50% 0; }
+  .bh__p--2 { z-index: 2; height: 62%; left: 50%; translate: -128% 0; rotate: -7deg; transform-origin: bottom; opacity: .96; }
+  .bh__p--3 { z-index: 1; height: 58%; left: 50%; translate: 30% 0; rotate: 7deg; transform-origin: bottom; opacity: .96; }
+  .is-restricted .bh__p--1 { height: 70%; filter: grayscale(.3) drop-shadow(0 30px 30px rgba(0,0,0,.2)); }
+
+  /* priča */
+  .story__in { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; }
+  .story__label { color: var(--brand); padding-top: .8rem; }
+  .story__lead { max-width: 26ch; }
+  .story__rest { margin-top: 2rem; max-width: 60ch; font-size: 1.125rem; columns: 1; }
+
+  /* sorte */
+  .grapes__t { margin-bottom: clamp(48px, 6vw, 88px); }
+  .grapes__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .grape { border-top: 1px solid rgba(242,234,223,.2); padding-top: 1.6rem; display: grid; gap: .8rem; }
+  .grape__n { font-family: var(--font-display); color: var(--mesing); }
+
+  /* proizvodi */
+  .prods__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .prods__label { color: var(--brand); margin-bottom: 1rem; }
+  .prods__nav { display: flex; align-items: center; gap: .6rem; }
+  .prods__drag { margin-right: .8rem; }
+  .prods__btn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-2); background: none; display: grid; place-items: center; transition: all .4s var(--ease-out); }
+  .prods__btn:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .prods__track { display: flex; gap: clamp(12px, 1.4vw, 20px); overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; cursor: grab; padding-bottom: 8px; }
+  .prods__track::-webkit-scrollbar { display: none; }
+  .prods__track.is-drag { cursor: grabbing; scroll-snap-type: none; }
+  .prods__track.is-drag * { pointer-events: none; }
+  .prod { flex: 0 0 clamp(240px, 24vw, 340px); scroll-snap-align: start; background: var(--surface); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; position: relative; }
+  .prod::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--t); opacity: 0; transition: opacity .5s; }
+  .prod:hover::before { opacity: 1; }
+  .prod__img { height: clamp(280px, 30vw, 400px); display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 2rem 1rem 1rem; perspective: 800px; }
+  .prod__img img { height: 100%; max-width: 100%; width: auto; object-fit: contain; min-height: 0; filter: drop-shadow(0 22px 22px rgba(42,37,34,.2)); transition: transform .8s var(--ease-out); }
+  .prod:hover .prod__img img { transform: rotateY(-14deg) translateY(-8px) scale(1.04); }
+  .prod__info { padding: 1.2rem 1.4rem 1.4rem; border-top: 1px solid var(--line); display: grid; gap: .35rem; }
+  .prod__cat { color: var(--brand); }
+  .prod__name { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; font-weight: 400; }
+  .prod__pack { font-size: .875rem; }
+  .prod__ean summary { cursor: pointer; font-size: .8125rem; font-weight: 600; color: var(--brand); list-style: none; margin-top: .3rem; }
+  .prod__ean summary::-webkit-details-marker { display: none; }
+  .prod__ean summary::after { content: " +"; }
+  .prod__ean[open] summary::after { content: " −"; }
+  .prod__ean code { display: inline-block; margin-top: .3rem; font-size: .875rem; letter-spacing: .08em; }
+  .prods__bar { height: 1px; background: var(--line); margin-top: 2rem; position: relative; }
+  .prods__bar span { position: absolute; left: 0; top: -1px; height: 3px; width: 20%; background: var(--brand); }
+
+  /* kutije */
+  .boxes { background: var(--surface); }
+  .boxes__in { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; }
+  .boxes__in .lead { margin-top: 1.4rem; }
+  .boxes__imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .boxes__img { background: var(--bg); aspect-ratio: 4/5; display: grid; place-items: center; padding: 1rem; border-radius: 4px; }
+  .boxes__img img { max-height: 100%; object-fit: contain; }
+
+  /* navigacija brendova */
+  .bnav { display: flex; justify-content: space-between; gap: 2rem; padding-block: 3rem; }
+  .bnav__a { display: grid; gap: .4rem; transition: color .3s; }
+  .bnav__a--next { text-align: right; }
+  .bnav__a:hover { color: var(--brand); }
+
+  /* restrict */
+  .restrict { position: fixed; inset: 0; z-index: 120; background: rgba(17,13,12,.96); backdrop-filter: blur(8px); display: grid; place-items: center; padding: var(--gutter); }
+  .restrict[hidden] { display: none; }
+  .restrict__box { max-width: 560px; display: grid; gap: 1.2rem; text-align: center; justify-items: center; }
+  .restrict__warn { font-weight: 600; border: 2px solid var(--fg); border-radius: 14px; padding: 1rem 1.2rem; }
+  .restrict__btns { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .bh__in { grid-template-columns: 1fr; }
+    .bh__media { height: 56vh; }
+    .story__in, .boxes__in { grid-template-columns: 1fr; }
+    .grapes__row { grid-template-columns: 1fr; }
+    .prods__drag { display: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from '../lib/main';
+  // Waka: dodatna potvrda
+  const r = document.getElementById('restrict');
+  if (r) {
+    try { if (sessionStorage.getItem('sip-waka') === '1') r.hidden = true; } catch {}
+    r.querySelector('[data-restrict-ok]')?.addEventListener('click', () => { try { sessionStorage.setItem('sip-waka', '1'); } catch {} r.hidden = true; });
+  }
+  // slider proizvoda: drag + strelice + traka napretka
+  const tr = document.querySelector<HTMLElement>('[data-track]');
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  if (tr) {
+    let down = false, sx = 0, sl = 0, moved = 0;
+    tr.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = tr.scrollLeft; moved = 0; });
+    window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.abs(dx); if (moved > 4) tr.classList.add('is-drag'); tr.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; tr.classList.remove('is-drag'); });
+    const step = () => (tr.querySelector('.prod') as HTMLElement).offsetWidth + 20;
+    document.querySelector('[data-prev]')?.addEventListener('click', () => tr.scrollBy({ left: -step(), behavior: 'smooth' }));
+    document.querySelector('[data-next]')?.addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
+    const upd = () => { if (!bar) return; const max = tr.scrollWidth - tr.clientWidth; const w = Math.max(12, (tr.clientWidth / tr.scrollWidth) * 100); bar.style.width = w + '%'; bar.style.left = (max > 0 ? (tr.scrollLeft / max) * (100 - w) : 0) + '%'; };
+    tr.addEventListener('scroll', upd, { passive: true }); upd(); window.addEventListener('resize', upd);
+    gsap.from(tr.querySelectorAll('.prod'), { x: 80, opacity: 0, duration: 1.1, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: tr, start: 'top 85%' } });
+  }
+</script>
