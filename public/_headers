@@ -1,4 +1,6 @@
-# Radna verzija na *.pages.dev ne smije u Google (dok se ne spoji sipline.eu)
+# Radna verzija (workers.dev / pages.dev) ne smije u Google dok se ne spoji sipline.eu
+https://sipline-web.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
