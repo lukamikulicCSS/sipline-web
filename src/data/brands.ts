@@ -167,13 +167,13 @@ export const brands: Brand[] = [
     logoText: 'RODEO',
     hero: ['/images/products/rodeo-original.webp'],
     needsApproval: true,
-    producer: { hr: '[potvrditi]', en: '[to confirm]' },
-    origin: { hr: '[potvrditi]', en: '[to confirm]' },
+    producer: { hr: '', en: '' },
+    origin: { hr: '', en: '' },
     tagline: { hr: 'Energija kad je treba.', en: 'Energy when you need it.' },
     short: { hr: 'Energetsko piće u limenci od 250 ml.', en: 'Energy drink in a 250 ml can.' },
     story: {
-      hr: 'Rodeo je energetsko piće u praktičnoj limenci od 250 ml, za brzu dozu energije tijekom dana. [Opis potvrditi s klijentom.]',
-      en: 'Rodeo is an energy drink in a handy 250 ml can, for a quick boost during the day. [Description to be confirmed with the client.]'
+      hr: 'Rodeo je energetsko piće u praktičnoj limenci od 250 ml, za brzu dozu energije tijekom dana.',
+      en: 'Rodeo is an energy drink in a handy 250 ml can, for a quick boost during the day.'
     },
     products: [
       { name: 'Rodeo Original', pack: '250 ml limenka · 24/1', ean: '3879000076301', img: '/images/products/rodeo-original.webp' }

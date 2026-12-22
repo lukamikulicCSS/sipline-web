@@ -31,7 +31,7 @@ const hr = {
       { t: 'Prisutnost na polici', d: 'Pomažemo da proizvod bude viđen i kupljen.' }
     ],
     numbers: [
-      { n: '[X]', l: 'brendova' }, { n: '[X]+', l: 'proizvoda' }, { n: '[X]', l: 'partnera' }, { n: 'BiH', l: 'cijela zemlja' }
+      { n: '6', l: 'brendova' }, { n: '60+', l: 'proizvoda' }, { n: 'BiH', l: 'cijela zemlja' }
     ],
     fbTitle: 'Tražite distributera <em>za BiH?</em>', fbSub: 'Predstavite nam svoj brend.', fbCta: 'Za brendove',
     ctaTitle: 'Postanimo <em>partneri.</em>', ctaSub: 'Trgovina, kafić, restoran ili hotel? Javite se i dogovorimo ponudu.'
@@ -75,7 +75,7 @@ const hr = {
     sub: 'Ispunite kratki obrazac. Komercijalist će vam se javiti s ponudom.',
     or: 'Radije razgovarate odmah?'
   },
-  contact: { label: 'Kontakt', title: 'Razgovarajmo.', hours: 'Radno vrijeme', hoursVal: 'Pon–Pet 08:00–16:00 [potvrditi]', map: 'Prikaži kartu', mapNote: 'Karta se učitava s Google Maps tek nakon klika.' },
+  contact: { label: 'Kontakt', title: 'Razgovarajmo.', hours: 'Radno vrijeme', hoursVal: 'Pon–Pet 08:00–16:00', map: 'Prikaži kartu', mapNote: 'Karta se učitava s Google Maps tek nakon klika.' },
   form: {
     company: 'Naziv objekta / tvrtke', type: 'Tip objekta', types: ['Trgovina', 'Kafić / bar', 'Restoran', 'Hotel', 'Benzinska postaja', 'Veleprodaja', 'Ostalo'],
     city: 'Grad', person: 'Kontakt osoba', phone: 'Telefon', email: 'E-mail', brands: 'Brendovi koji vas zanimaju', message: 'Poruka (neobavezno)',
@@ -91,8 +91,7 @@ const hr = {
       'Voditelj obrade: SIPLINE d.o.o., Trnopoljska 8, 88220 Široki Brijeg, Bosna i Hercegovina, sipline@sipline.eu.',
       'Podatke iz obrazaca (ime, naziv objekta, kontakt podaci, poruka) koristimo isključivo kako bismo odgovorili na vaš upit i pripremili poslovnu ponudu. Podatke ne prodajemo niti ustupamo trećim stranama osim pružatelju usluge slanja e-pošte.',
       'Stranica koristi samo nužni kolačić za pamćenje potvrde dobi (30 dana). Analitika se provodi bez kolačića.',
-      'Možete zatražiti uvid, ispravak ili brisanje svojih podataka slanjem e-pošte na sipline@sipline.eu.',
-      '[Pravni tekst potvrditi s klijentom prije objave.]'
+      'Možete zatražiti uvid, ispravak ili brisanje svojih podataka slanjem e-pošte na sipline@sipline.eu.'
     ]
   },
   notFound: { title: 'Ova boca je prazna.', text: 'Stranica koju tražite ne postoji.', back: 'Na početnu' }
@@ -131,7 +130,7 @@ const en: Strings = {
       { t: 'Shelf presence', d: 'We help products get seen and bought.' }
     ],
     numbers: [
-      { n: '[X]', l: 'brands' }, { n: '[X]+', l: 'products' }, { n: '[X]', l: 'partners' }, { n: 'BiH', l: 'nationwide' }
+      { n: '6', l: 'brands' }, { n: '60+', l: 'products' }, { n: 'BiH', l: 'nationwide' }
     ],
     fbTitle: 'Looking for a distributor <em>in BiH?</em>', fbSub: 'Introduce us to your brand.', fbCta: 'For brands',
     ctaTitle: 'Let’s work <em>together.</em>', ctaSub: 'Shop, bar, restaurant or hotel? Get in touch and we’ll prepare an offer.'
@@ -175,7 +174,7 @@ const en: Strings = {
     sub: 'Fill in a short form. Our sales team will get back to you with an offer.',
     or: 'Prefer to talk right away?'
   },
-  contact: { label: 'Contact', title: 'Let’s talk.', hours: 'Working hours', hoursVal: 'Mon–Fri 08:00–16:00 [to confirm]', map: 'Show map', mapNote: 'The map loads from Google Maps only after you click.' },
+  contact: { label: 'Contact', title: 'Let’s talk.', hours: 'Working hours', hoursVal: 'Mon–Fri 08:00–16:00', map: 'Show map', mapNote: 'The map loads from Google Maps only after you click.' },
   form: {
     company: 'Business / company name', type: 'Business type', types: ['Shop', 'Café / bar', 'Restaurant', 'Hotel', 'Petrol station', 'Wholesale', 'Other'],
     city: 'City', person: 'Contact person', phone: 'Phone', email: 'E-mail', brands: 'Brands you are interested in', message: 'Message (optional)',
@@ -191,8 +190,7 @@ const en: Strings = {
       'Data controller: SIPLINE d.o.o., Trnopoljska 8, 88220 Široki Brijeg, Bosnia and Herzegovina, sipline@sipline.eu.',
       'We use form data (name, business name, contact details, message) only to answer your enquiry and prepare a business offer. We do not sell or share data with third parties other than our e-mail delivery provider.',
       'The site uses a single essential cookie to remember age confirmation (30 days). Analytics run without cookies.',
-      'You can request access to, correction or deletion of your data by writing to sipline@sipline.eu.',
-      '[Legal text to be confirmed with the client before launch.]'
+      'You can request access to, correction or deletion of your data by writing to sipline@sipline.eu.'
     ]
   },
   notFound: { title: 'This bottle is empty.', text: 'The page you are looking for does not exist.', back: 'Back home' }

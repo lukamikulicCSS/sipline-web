@@ -46,8 +46,8 @@ const ctaTitle = s.brand.ctaTitle.replace('{brand}', `<em>${b.name}</em>`);
           <h1 class="display bh__title" data-split data-split-now>{b.name}</h1>
           <p class="lead bh__tag" data-reveal>{b.tagline[lang]}</p>
           <dl class="bh__meta" data-reveal>
-            <div><dt class="label">{s.brand.producer}</dt><dd>{b.producer[lang]}</dd></div>
-            <div><dt class="label">{s.brand.origin}</dt><dd>{b.origin[lang]}</dd></div>
+            {b.producer[lang] && <div><dt class="label">{s.brand.producer}</dt><dd>{b.producer[lang]}</dd></div>}
+            {b.origin[lang] && <div><dt class="label">{s.brand.origin}</dt><dd>{b.origin[lang]}</dd></div>}
             <div><dt class="label">{s.brand.productsLabel}</dt><dd>{b.products.length} {b.products.length === 1 ? (lang === 'hr' ? 'proizvod' : 'product') : s.brand.products}</dd></div>
           </dl>
         </div>
