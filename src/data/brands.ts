@@ -165,7 +165,7 @@ export const brands: Brand[] = [
     group: 'Energy drink',
     accent: '#D9531E', tint: '#F3DCCB',
     logoText: 'RODEO',
-    hero: [P(57)],
+    hero: ['/images/products/rodeo-original.webp'],
     needsApproval: true,
     producer: { hr: '[potvrditi]', en: '[to confirm]' },
     origin: { hr: '[potvrditi]', en: '[to confirm]' },
@@ -176,7 +176,7 @@ export const brands: Brand[] = [
       en: 'Rodeo is an energy drink in a handy 250 ml can, for a quick boost during the day. [Description to be confirmed with the client.]'
     },
     products: [
-      { name: 'Rodeo Original', pack: '250 ml limenka · 24/1', img: P(57) }
+      { name: 'Rodeo Original', pack: '250 ml limenka · 24/1', ean: '3879000076301', img: '/images/products/rodeo-original.webp' }
     ]
   },
   {
@@ -189,21 +189,22 @@ export const brands: Brand[] = [
     hero: [P(58)],
     restricted: true,
     needsApproval: true,
-    producer: { hr: '[potvrditi]', en: '[to confirm]' },
-    origin: { hr: '[potvrditi]', en: '[to confirm]' },
+    producer: { hr: 'RELX (brend WAKA)', en: 'RELX (WAKA brand)' },
+    origin: { hr: 'Kina', en: 'China' },
     tagline: { hr: 'Jednokratne e-cigarete. Samo za punoljetne.', en: 'Disposable e-cigarettes. Adults only.' },
     short: { hr: 'Jednokratne e-cigarete, 600 udaha.', en: 'Disposable e-cigarettes, 600 puffs.' },
     story: {
-      hr: 'Waka jednokratne e-cigarete dostupne su partnerima u šest okusa, u pakiranju 10/1. Proizvod sadrži nikotin i namijenjen je isključivo punoljetnim osobama. [Opis i prikaz potvrditi s klijentom i pravnom provjerom.]',
-      en: 'Waka disposable e-cigarettes are available to partners in six flavours, packed 10/1. The product contains nicotine and is intended for adults only. [Description and display to be confirmed with the client and a legal review.]'
+      hr: 'WAKA je brend jednokratnih e-cigareta tvrtke RELX. Partnerima je dostupan model od 600 udaha u šest okusa, u pakiranju 10/1. Proizvod sadrži nikotin i namijenjen je isključivo punoljetnim osobama.',
+      en: 'WAKA is a disposable e-cigarette brand by RELX. Partners can order the 600-puff model in six flavours, packed 10/1. The product contains nicotine and is intended for adults only.'
     },
     products: [
-      { name: 'Waka Pink Lemonade', pack: '600 puffs · 10/1', img: P(58) },
-      { name: 'Waka Triple Mango', pack: '600 puffs · 10/1', img: P(59) },
-      { name: 'Waka Watermelon Chill', pack: '600 puffs · 10/1', img: P(60) },
-      { name: 'Waka Strawberry Burst', pack: '600 puffs · 10/1', img: P(61) },
-      { name: 'Waka Blueberry Raspberry', pack: '600 puffs · 10/1', img: P(62) },
-      { name: 'Waka Fresh Peach', pack: '600 puffs · 10/1', img: P(63) }
+      { name: 'Waka Pink Lemonade', pack: '600 puffs · 10/1', ean: '6942108409108', img: P(58) },
+      { name: 'Waka Triple Mango', pack: '600 puffs · 10/1', ean: '6942108409085', img: P(59) },
+      { name: 'Waka Watermelon Chill', pack: '600 puffs · 10/1', ean: '6942108409078', img: P(60) },
+      { name: 'Waka Strawberry Burst', pack: '600 puffs · 10/1', ean: '6942108412870', img: P(61) },
+      { name: 'Waka Blueberry Raspberry', pack: '600 puffs · 10/1', ean: '6942108412863', img: P(62) },
+      // EAN u katalogu (6912108412931) ima neispravnu kontrolnu znamenku; 6942108412931 je ispravan i odgovara ostalim Waka kodovima — potvrditi s klijentom
+      { name: 'Waka Fresh Peach', pack: '600 puffs · 10/1', ean: '6942108412931', img: P(63) }
     ]
   }
 ];
